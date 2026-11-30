@@ -1,4 +1,4 @@
-import { Member, MemberSchema, RoleFilter, RoleSchema } from "./schema";
+import { Member, MemberSchema, RoleSchema } from "./schema.js";
 
 const RAW_TEAM_MEMBERS: Member[] = [
   {
@@ -119,7 +119,7 @@ const RAW_TEAM_MEMBERS: Member[] = [
       "Backend Developer thiết kế mô hình dữ liệu và cung cấp REST API ổn định, có kiểm thử hợp đồng.",
     skills: [
       "TypeScript",
-      "Next.js Route Handlers",
+      "Node.js HTTP API",
       "REST API",
       "Zod",
       "Contract Testing",
@@ -138,7 +138,7 @@ const RAW_TEAM_MEMBERS: Member[] = [
         name: "Profile Website Giới Thiệu Team",
         description:
           "Backend API phục vụ danh sách, lọc theo vai trò và chi tiết hồ sơ thành viên.",
-        techStack: ["TypeScript", "Next.js API", "Zod", "Vitest"],
+        techStack: ["TypeScript", "Node.js", "Zod", "Vitest"],
       },
     ],
     contacts: {
@@ -153,9 +153,6 @@ export const TEAM_MEMBERS: readonly Member[] = RAW_TEAM_MEMBERS.map((member) =>
   MemberSchema.parse(member)
 );
 
-/**
- * Filter team members by role. Returns all members when role is omitted or "All".
- */
 export function filterMembersByRole(role?: string | null): Member[] {
   if (!role || role === "All") {
     return [...TEAM_MEMBERS];
@@ -167,17 +164,6 @@ export function filterMembersByRole(role?: string | null): Member[] {
   return TEAM_MEMBERS.filter((member) => member.role === parsed.data);
 }
 
-/**
- * Look up a single member by slug id.
- */
 export function findMemberById(id: string): Member | undefined {
   return TEAM_MEMBERS.find((member) => member.id === id);
 }
-
-export const ROLE_FILTERS: readonly { value: RoleFilter; label: string }[] = [
-  { value: "All", label: "Tất cả (All)" },
-  { value: "PM", label: "PM" },
-  { value: "BA", label: "BA" },
-  { value: "FE", label: "FE" },
-  { value: "BE", label: "BE" },
-];
