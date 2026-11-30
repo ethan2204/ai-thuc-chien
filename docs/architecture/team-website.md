@@ -1,17 +1,17 @@
 # Architecture Design: Website Giới Thiệu Team (PM, BA, FE, BE)
 
 **Date:** 2026-11-30
-**Status:** accepted *(Q4 đã chốt: TypeScript + Next.js App Router full-stack)*
+**Status:** accepted *(đã chốt Q4: TypeScript + Next.js Route Handlers cho Backend API)*
 **Owner:** Software Architect
 **PRD:** [docs/product/team-website.md](../product/team-website.md) · **SRS:** [docs/srs-team-website.md](../srs-team-website.md)
 
 ## 1. System Components & Stack
 | Component | Stack | Rationale | CI Type Check |
 |---|---|---|---|
-| **Frontend Web** | TypeScript + Next.js (App Router, React 19) + Tailwind CSS | Chuẩn stack web UI responsive, SSR/tối ưu LCP < 2.5s. | `tsc --noEmit` + `zod` parse API response |
-| **Backend API** | TypeScript (Next.js Route Handlers `/api/v1/...`) | Gọn nhẹ, đồng nhất 1 ngôn ngữ TypeScript cho cả FE & BE, dễ đóng gói Docker và chạy test chung. | `tsc --noEmit` + Vitest contract tests |
-| **Contract** | TypeScript + Zod Schema (`src/contracts/member.ts`) | Single source of truth giữa FE & BE (#1), kiểm tra cả compile-time lẫn runtime. | Contract test (Vitest) |
-| **Deployment** | Docker / Node.js (`next build` + `next start`) | Đóng gói đồng nhất môi trường dev và deploy. | `npm run build` |
+| **Frontend Web** | TypeScript + Next.js (App Router, React) + Tailwind CSS | Chuẩn stack web UI responsive, SSR/tối ưu LCP < 2.5s. | `tsc --noEmit` + `zod` parse API response |
+| **Backend API** | TypeScript (Next.js Route Handlers + Zod) | Đồng nhất 1 ngôn ngữ TypeScript với Frontend, chia sẻ trực tiếp Zod schema/contract, chạy ổn định trên Node.js v24. | `tsc --noEmit` + `vitest` contract tests |
+| **Contract** | OpenAPI / JSON Schema (chi tiết tại `srs-team-website.md` mục 3.2) | Single source of truth giữa FE & BE (#1), giúp FE & BE làm song song. | Contract test |
+| **Deployment** | Docker + Docker Compose | Đóng gói đồng nhất môi trường dev và deploy. | `docker compose build` |
 
 ## 2. API Endpoints & Typed Contracts
 - `GET /api/v1/members?role=PM|BA|FE|BE` — Trả về danh sách 4 thành viên (hỗ trợ lọc theo `role`; bỏ trống hoặc `All` trả về tất cả).
