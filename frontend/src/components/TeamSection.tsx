@@ -55,12 +55,20 @@ export function TeamSection() {
       aria-labelledby="team-heading"
       className="mx-auto max-w-6xl px-4 py-14 sm:px-6 sm:py-20 lg:px-8"
     >
-      <div className="flex flex-col gap-6 md:flex-row md:items-end md:justify-between">
+      <div className="flex flex-col gap-6 lg:flex-row lg:items-end lg:justify-between">
         <div>
-          <div className="inline-flex items-center gap-2 text-xs font-bold uppercase tracking-wider text-teal-700">
-            <Users className="h-4 w-4" aria-hidden="true" />
-            <span>Đội ngũ cốt lõi</span>
+          <div className="flex flex-wrap items-center gap-3">
+            <div className="inline-flex items-center gap-2 text-xs font-bold uppercase tracking-wider text-teal-700">
+              <Users className="h-4 w-4" aria-hidden="true" />
+              <span>Đội ngũ cốt lõi</span>
+            </div>
+            {!isLoading && !error && (
+              <span className="inline-flex items-center rounded-full border border-teal-200 bg-teal-50 px-2.5 py-0.5 text-xs font-semibold text-teal-800 tabular-nums">
+                {members.length} thành viên
+              </span>
+            )}
           </div>
+
           <h2
             id="team-heading"
             className="mt-2 text-2xl font-bold tracking-tight text-slate-900 sm:text-3xl"
@@ -87,16 +95,17 @@ export function TeamSection() {
           {[0, 1, 2, 3].map((idx) => (
             <div
               key={idx}
-              className="h-72 animate-pulse rounded-2xl border border-slate-200 bg-white p-6"
+              className="h-80 animate-pulse rounded-2xl border border-slate-200 bg-white p-6"
             >
               <div className="flex items-start justify-between">
                 <div className="h-16 w-16 rounded-2xl bg-slate-200" />
                 <div className="h-6 w-12 rounded-lg bg-slate-200" />
               </div>
               <div className="mt-4 h-5 w-2/3 rounded bg-slate-200" />
-              <div className="mt-3 h-3 w-full rounded bg-slate-100" />
+              <div className="mt-2 h-3 w-1/2 rounded bg-slate-100" />
+              <div className="mt-4 h-3 w-full rounded bg-slate-100" />
               <div className="mt-2 h-3 w-5/6 rounded bg-slate-100" />
-              <div className="mt-8 h-10 w-full rounded-xl bg-slate-200" />
+              <div className="mt-10 h-11 w-full rounded-xl bg-slate-200" />
             </div>
           ))}
         </div>

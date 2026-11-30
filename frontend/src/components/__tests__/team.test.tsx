@@ -144,11 +144,17 @@ describe("Team Website UI (#3, #4, #5, #6)", () => {
     render(<HomePage />);
 
     expect(
+      screen.getByRole("navigation", { name: /Điều hướng chính/i })
+    ).toBeInTheDocument();
+    expect(
       screen.getByRole("heading", { name: /AI Thực Chiến Team/i })
     ).toBeInTheDocument();
     expect(
       screen.getByRole("link", { name: /Xem đội ngũ/i })
     ).toHaveAttribute("href", "#team-members");
+    expect(
+      screen.getByRole("heading", { name: /Quy trình thực chiến/i })
+    ).toBeInTheDocument();
 
     await waitFor(() => {
       expect(screen.getByText("Nguyễn Đức Tuấn")).toBeInTheDocument();
@@ -180,7 +186,13 @@ describe("Team Website UI (#3, #4, #5, #6)", () => {
     });
   });
 
-  it("opens Member Detail modal and closes it with Escape key", async () => {
+  it("opens Member Detail modal, copies email, and closes it with Escape key", async () => {
+    const writeTextMock = vi.fn().mockResolvedValue(undefined);
+    Object.defineProperty(navigator, "clipboard", {
+      value: { writeText: writeTextMock },
+      configurable: true,
+    });
+
     render(<HomePage />);
 
     await waitFor(() => {
@@ -198,6 +210,14 @@ describe("Team Website UI (#3, #4, #5, #6)", () => {
     expect(
       within(dialog).getByRole("link", { name: /legiahuya1\.c3hn2021@gmail\.com/i })
     ).toBeInTheDocument();
+
+    const copyBtn = within(dialog).getByRole("button", { name: /Sao chép email/i });
+    fireEvent.click(copyBtn);
+
+    await waitFor(() => {
+      expect(writeTextMock).toHaveBeenCalledWith("legiahuya1.c3hn2021@gmail.com");
+      expect(within(dialog).getByText(/Đã sao chép/i)).toBeInTheDocument();
+    });
 
     fireEvent.keyDown(window, { key: "Escape" });
 
