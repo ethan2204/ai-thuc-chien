@@ -1,9 +1,27 @@
+# Dependencies
 node_modules/
+.pnp
+.pnp.js
+
+# Next.js
 .next/
 out/
+build/
+dist/
+
+# Testing & E2E
 coverage/
 playwright-report/
 test-results/
-.env*
-!.env.example
+
+# Environment
+.env
+.env*.local
+
+# OS & Editor
+.DS_Store
+Thumbs.db
+*.log
+
+# External skill reference repo
 open-sdlc-skills/
